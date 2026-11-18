@@ -1933,7 +1933,9 @@
 			"pausedSummary_other": "{{count}} tugas berhenti disinkronkan karena tidak lagi cocok dengan aturan sinkronisasi.",
 			"providerToKaneo": "{{provider}} ke Kaneo",
 			"reviewPaused": "Tinjau",
-			"tasksLabelled": "Tugas berlabel"
+			"tasksLabelled": "Tugas berlabel",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Menampilkan kontrol tambahan, seperti aturan sinkronisasi integrasi. Hanya di browser ini.",
 		"adminWorkspaces": {

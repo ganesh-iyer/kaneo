@@ -37,8 +37,9 @@ export function SyncRulesEditor({
     setPreviousSavedRules(saved.rules);
     save.reset();
   };
+  // "all" and "off" need no labels; only a label rule has to name at least one.
   const valid = [rules.outgoing, rules.incoming].every(
-    (rule) => rule.mode === "all" || rule.labels.length > 0,
+    (rule) => rule.mode !== "labels" || rule.labels.length > 0,
   );
   const pendingExports = saved.isActive && saved.willCreate > 0;
   const preview = useSyncPreview(

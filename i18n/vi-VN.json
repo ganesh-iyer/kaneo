@@ -1933,7 +1933,9 @@
 			"pausedSummary_other": "{{count}} công việc đã ngừng đồng bộ vì không còn khớp với quy tắc đồng bộ.",
 			"providerToKaneo": "{{provider}} sang Kaneo",
 			"reviewPaused": "Xem lại",
-			"tasksLabelled": "Công việc có nhãn"
+			"tasksLabelled": "Công việc có nhãn",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Hiển thị thêm các tùy chọn điều khiển, như quy tắc đồng bộ tích hợp. Chỉ áp dụng trên trình duyệt này.",
 		"adminWorkspaces": {

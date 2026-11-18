@@ -1961,7 +1961,9 @@
 			"pausedSummary_other": "{{count}} tareas han dejado de sincronizarse porque ya no cumplen las reglas de sincronización.",
 			"providerToKaneo": "De {{provider}} a Kaneo",
 			"reviewPaused": "Revisar",
-			"tasksLabelled": "Tareas etiquetadas con"
+			"tasksLabelled": "Tareas etiquetadas con",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Muestra controles adicionales, como las reglas de sincronización de las integraciones. Solo en este navegador.",
 		"adminWorkspaces": {

@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} εργασίες σταμάτησαν να συγχρονίζονται επειδή δεν ταιριάζουν πλέον με τους κανόνες συγχρονισμού.",
 			"providerToKaneo": "Από το {{provider}} στο Kaneo",
 			"reviewPaused": "Έλεγχος",
-			"tasksLabelled": "Εργασίες με ετικέτα"
+			"tasksLabelled": "Εργασίες με ετικέτα",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Εμφανίζει επιπλέον επιλογές, όπως κανόνες συγχρονισμού ενσωματώσεων. Μόνο σε αυτό το πρόγραμμα περιήγησης.",
 		"adminWorkspaces": {

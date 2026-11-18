@@ -1934,7 +1934,9 @@
 			"pausedSummary_other": "有 {{count}} 個任務不再符合同步規則，已停止同步。",
 			"providerToKaneo": "{{provider}} → Kaneo",
 			"reviewPaused": "檢視",
-			"tasksLabelled": "標有標籤的任務："
+			"tasksLabelled": "標有標籤的任務：",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"adminWorkspaces": {
 			"addMember": {

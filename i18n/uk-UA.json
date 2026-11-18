@@ -1975,7 +1975,9 @@
 			"pausedSummary_other": "{{count}} завдання перестали синхронізуватися, бо більше не відповідають правилам синхронізації.",
 			"providerToKaneo": "З {{provider}} в Kaneo",
 			"reviewPaused": "Переглянути",
-			"tasksLabelled": "Завдання з міткою"
+			"tasksLabelled": "Завдання з міткою",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Показує додаткові елементи керування, як-от правила синхронізації інтеґрацій. Лише в цьому браузері.",
 		"adminWorkspaces": {

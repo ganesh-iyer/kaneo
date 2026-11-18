@@ -1933,7 +1933,9 @@
 			"pausedSummary_other": "동기화 규칙과 더 이상 일치하지 않아 작업 {{count}}개의 동기화가 중지되었습니다.",
 			"providerToKaneo": "{{provider}} → Kaneo",
 			"reviewPaused": "검토",
-			"tasksLabelled": "라벨이 지정된 작업:"
+			"tasksLabelled": "라벨이 지정된 작업:",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "연동 동기화 규칙 같은 추가 컨트롤을 표시합니다. 이 브라우저에만 적용됩니다.",
 		"adminWorkspaces": {

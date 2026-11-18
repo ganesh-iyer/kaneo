@@ -1961,7 +1961,9 @@
 			"pausedSummary_other": "{{count}} tâches ne sont plus synchronisées, car elles ne correspondent plus aux règles de synchronisation.",
 			"providerToKaneo": "De {{provider}} vers Kaneo",
 			"reviewPaused": "Examiner",
-			"tasksLabelled": "Tâches avec le label"
+			"tasksLabelled": "Tâches avec le label",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Affiche des contrôles supplémentaires, comme les règles de synchronisation des intégrations. Uniquement sur ce navigateur.",
 		"adminWorkspaces": {

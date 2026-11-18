@@ -4,6 +4,10 @@ import { type SyncRules, syncRulesSchema } from "../sync/rules";
 export const branchPatterns = [
   "{slug}-{number}",
   "{slug}-{number}-{title}",
+  // A directory separator keeps the ticket its own path segment. The flat
+  // "{slug}-{number}" form cannot coexist with it: git stores refs as files, so
+  // once "dox-1" exists as a branch, "dox-1/anything" can never be created.
+  "{slug}-{number}/{title}",
   "{number}",
   "{number}-{title}",
   "feature/{slug}-{number}",

@@ -1983,7 +1983,9 @@
 			"pausedSummary_other": "{{count}} задачи перестали синхронизироваться, так как больше не соответствуют правилам синхронизации.",
 			"providerToKaneo": "Из {{provider}} в Kaneo",
 			"reviewPaused": "Просмотреть",
-			"tasksLabelled": "Задачи с меткой"
+			"tasksLabelled": "Задачи с меткой",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Показывает дополнительные настройки, например правила синхронизации интеграций. Только в этом браузере.",
 		"adminWorkspaces": {

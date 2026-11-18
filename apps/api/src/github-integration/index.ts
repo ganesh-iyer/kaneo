@@ -352,6 +352,20 @@ const githubIntegration = apiRouter<BaseVariables & { workspaceId: string }>()
       };
     }
 
+    if (body.branchPattern !== undefined) {
+      // Picking a listed pattern clears any custom regex, so the two cannot
+      // disagree about which branch belongs to which task.
+      const { customBranchRegex: _dropped, ...rest } = config;
+      config = { ...rest, branchPattern: body.branchPattern };
+    }
+
+    const syncRulesChanged =
+      body.syncRules !== undefined &&
+      JSON.stringify(body.syncRules) !== JSON.stringify(config.syncRules);
+    if (body.syncRules !== undefined) {
+      config = { ...config, syncRules: body.syncRules };
+    }
+
     const validation = await validateGitHubConfig(config);
     if (!validation.valid) {
       throw new HTTPException(400, {
@@ -380,7 +394,7 @@ const githubIntegration = apiRouter<BaseVariables & { workspaceId: string }>()
       });
 
     const updated = await getGithubIntegration(projectId);
-    if (body.isActive === true && !row.isActive)
+    if ((body.isActive === true && !row.isActive) || syncRulesChanged)
       await publishEvent("integration.sync_rules_changed", {
         projectId,
         integrationId: row.id,

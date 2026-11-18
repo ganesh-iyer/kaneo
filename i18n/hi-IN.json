@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} कार्यों का सिंक रुक गया क्योंकि वे अब सिंक नियमों से मेल नहीं खाते।",
 			"providerToKaneo": "{{provider}} से Kaneo में",
 			"reviewPaused": "समीक्षा करें",
-			"tasksLabelled": "इन लेबल वाले कार्य:"
+			"tasksLabelled": "इन लेबल वाले कार्य:",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "अतिरिक्त नियंत्रण दिखाता है, जैसे एकीकरण के सिंक नियम। केवल इस ब्राउज़र पर।",
 		"adminWorkspaces": {

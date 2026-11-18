@@ -2661,7 +2661,9 @@
 			"pausedSummary_other": "{{count}} zadania przestało się synchronizować, ponieważ nie pasują już do reguł synchronizacji.",
 			"providerToKaneo": "Z {{provider}} do Kaneo",
 			"reviewPaused": "Przejrzyj",
-			"tasksLabelled": "Zadania z etykietą"
+			"tasksLabelled": "Zadania z etykietą",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Pokazuje dodatkowe opcje, np. reguły synchronizacji integracji. Tylko w tej przeglądarce.",
 		"adminWorkspaces": {

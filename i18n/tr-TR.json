@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} talep, artık senkronizasyon kurallarıyla eşleşmediği için senkronize edilmiyor.",
 			"providerToKaneo": "{{provider}} → Kaneo",
 			"reviewPaused": "İncele",
-			"tasksLabelled": "Şu etiketlere sahip talepler"
+			"tasksLabelled": "Şu etiketlere sahip talepler",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Entegrasyon senkronizasyon kuralları gibi ek denetimleri gösterir. Yalnızca bu tarayıcıda geçerlidir.",
 		"adminWorkspaces": {

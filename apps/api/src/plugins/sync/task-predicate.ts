@@ -10,6 +10,11 @@ export async function outgoingPredicate(
   database: IntegrationDatabase = db,
   includeAllLabels = false,
 ) {
+  // A disabled direction matches nothing, and needs no label lookup to say so.
+  // The preview still wants the picker, so it keeps loading the label list.
+  if (rule.mode === "off" && !includeAllLabels)
+    return { predicate: sql<boolean>`false`, labels: [], missing: [] };
+
   // Only the settings preview needs the full picker. Eligibility checks resolve
   // selected roots afresh without loading unrelated workspace labels.
   const labels =
@@ -35,6 +40,10 @@ export async function outgoingPredicate(
           .orderBy(asc(labelTable.id));
   if (rule.mode === "all")
     return { predicate: sql<boolean>`true`, labels, missing: [] as string[] };
+  // The preview asks for every label even when the direction is off, so this
+  // returns the picker alongside a predicate that selects nothing.
+  if (rule.mode === "off")
+    return { predicate: sql<boolean>`false`, labels, missing: [] as string[] };
   const selected = labels.filter((label) => rule.labels.includes(label.id));
   const missing = rule.labels.filter(
     (id) => !selected.some((label) => label.id === id),

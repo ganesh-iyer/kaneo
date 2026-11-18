@@ -14,16 +14,21 @@ const labelSelection = z.object({
 });
 
 export const labelRuleSchema = z.discriminatedUnion("mode", [
+  // "off" makes a disabled direction expressible. Without it the only ways to
+  // stop syncing were to pick a label nothing carries, or to leave syncRules
+  // unset -- and unset means defaultSyncRules, which is "all" in both
+  // directions, so the quiet option was the loudest one.
+  z.object({ mode: z.literal("off") }),
   z.object({ mode: z.literal("all") }),
   labelSelection,
 ]);
 
 export const syncRulesSchema = z.object({
   outgoing: labelRuleSchema.describe(
-    "Kaneo workspace label IDs controlling task sync. Missing labels pause sync.",
+    'Kaneo workspace label IDs controlling task sync. Missing labels pause sync. Use mode "off" to never create or update provider issues from tasks.',
   ),
   incoming: labelRuleSchema.describe(
-    "Exact repository label names controlling which issues can be imported.",
+    'Exact repository label names controlling which issues can be imported. Use mode "off" to never import issues.',
   ),
 });
 
@@ -53,6 +58,7 @@ export function matchesLabels(
   rule: LabelRule,
   labels: readonly string[],
 ): boolean {
+  if (rule.mode === "off") return false;
   if (rule.mode === "all") return true;
   if (!rule.labels.length) return false;
   const present = new Set(labels);

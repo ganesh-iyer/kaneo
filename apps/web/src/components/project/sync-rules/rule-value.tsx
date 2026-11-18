@@ -22,6 +22,16 @@ export function RuleValue({ rule, labels, outgoing }: RuleValueProps) {
     );
   }
 
+  if (rule.mode === "off") {
+    return (
+      <span>
+        {outgoing
+          ? t("settings:syncRules.noTasks")
+          : t("settings:syncRules.noIssues")}
+      </span>
+    );
+  }
+
   const pills = rule.labels.map((id) => {
     if (!outgoing) return { key: id, name: id, color: null };
     const label = labels.find((item) => item.id === id);

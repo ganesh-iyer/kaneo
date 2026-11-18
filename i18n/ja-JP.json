@@ -1933,7 +1933,9 @@
 			"pausedSummary_other": "{{count}} 件のタスクが同期ルールに一致しなくなったため、同期を停止しました。",
 			"providerToKaneo": "{{provider}} → Kaneo",
 			"reviewPaused": "確認",
-			"tasksLabelled": "次のラベルのタスク:"
+			"tasksLabelled": "次のラベルのタスク:",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "連携の同期ルールなど、追加のコントロールを表示します。このブラウザーにのみ適用されます。",
 		"adminWorkspaces": {

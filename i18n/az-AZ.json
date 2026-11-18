@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} tapşırığın sinxronlaşdırılması dayandı, çünki onlar artıq sinxronlaşdırma qaydalarına uyğun gəlmir.",
 			"providerToKaneo": "{{provider}} xidmətindən Kaneo-ya",
 			"reviewPaused": "Nəzərdən keçir",
-			"tasksLabelled": "Etiketi olan tapşırıqlar:"
+			"tasksLabelled": "Etiketi olan tapşırıqlar:",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "İnteqrasiya sinxronlaşdırma qaydaları kimi əlavə idarəetmə elementlərini göstərir. Yalnız bu brauzerdə.",
 		"adminWorkspaces": {

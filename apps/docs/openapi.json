@@ -2456,6 +2456,20 @@
                       "mode": {
                         "type": "string",
                         "enum": [
+                          "off"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
                           "all"
                         ]
                       }
@@ -2498,7 +2512,7 @@
                     ]
                   }
                 ],
-                "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync."
+                "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync. Use mode \"off\" to never create or update provider issues from tasks."
               },
               "incoming": {
                 "oneOf": [
@@ -2508,6 +2522,20 @@
                       "mode": {
                         "type": "string",
                         "enum": [
+                          "off"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
                           "all"
                         ]
                       }
@@ -2550,7 +2578,7 @@
                     ]
                   }
                 ],
-                "description": "Exact repository label names controlling which issues can be imported."
+                "description": "Exact repository label names controlling which issues can be imported. Use mode \"off\" to never import issues."
               }
             },
             "required": [
@@ -16611,6 +16639,20 @@
                               "mode": {
                                 "type": "string",
                                 "enum": [
+                                  "off"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
                                   "all"
                                 ]
                               }
@@ -16653,7 +16695,7 @@
                             ]
                           }
                         ],
-                        "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync."
+                        "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync. Use mode \"off\" to never create or update provider issues from tasks."
                       },
                       "incoming": {
                         "oneOf": [
@@ -16663,6 +16705,20 @@
                               "mode": {
                                 "type": "string",
                                 "enum": [
+                                  "off"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
                                   "all"
                                 ]
                               }
@@ -16705,7 +16761,7 @@
                             ]
                           }
                         ],
-                        "description": "Exact repository label names controlling which issues can be imported."
+                        "description": "Exact repository label names controlling which issues can be imported. Use mode \"off\" to never import issues."
                       }
                     },
                     "required": [
@@ -16844,6 +16900,20 @@
                               "mode": {
                                 "type": "string",
                                 "enum": [
+                                  "off"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
                                   "all"
                                 ]
                               }
@@ -16886,7 +16956,7 @@
                             ]
                           }
                         ],
-                        "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync."
+                        "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync. Use mode \"off\" to never create or update provider issues from tasks."
                       },
                       "incoming": {
                         "oneOf": [
@@ -16896,6 +16966,20 @@
                               "mode": {
                                 "type": "string",
                                 "enum": [
+                                  "off"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
                                   "all"
                                 ]
                               }
@@ -16938,7 +17022,7 @@
                             ]
                           }
                         ],
-                        "description": "Exact repository label names controlling which issues can be imported."
+                        "description": "Exact repository label names controlling which issues can be imported. Use mode \"off\" to never import issues."
                       }
                     },
                     "required": [
@@ -17721,6 +17805,163 @@
                   },
                   "commentTaskLinkOnGitHubIssue": {
                     "type": "boolean"
+                  },
+                  "branchPattern": {
+                    "type": "string",
+                    "enum": [
+                      "{slug}-{number}",
+                      "{slug}-{number}-{title}",
+                      "{slug}-{number}/{title}",
+                      "{number}",
+                      "{number}-{title}",
+                      "feature/{slug}-{number}",
+                      "feature/{number}-{title}",
+                      "fix/{slug}-{number}",
+                      "fix/{number}-{title}"
+                    ],
+                    "description": "Template for the branch name Kaneo suggests for a task. Tokens: {slug}, {number}, {title}."
+                  },
+                  "syncRules": {
+                    "type": "object",
+                    "properties": {
+                      "outgoing": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
+                                  "off"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
+                                  "all"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
+                                  "labels"
+                                ]
+                              },
+                              "match": {
+                                "type": "string",
+                                "enum": [
+                                  "any",
+                                  "all"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "minItems": 1,
+                                "maxItems": 50
+                              }
+                            },
+                            "required": [
+                              "mode",
+                              "match",
+                              "labels"
+                            ]
+                          }
+                        ],
+                        "description": "Kaneo workspace label IDs controlling task sync. Missing labels pause sync. Use mode \"off\" to never create or update provider issues from tasks."
+                      },
+                      "incoming": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
+                                  "off"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
+                                  "all"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "mode": {
+                                "type": "string",
+                                "enum": [
+                                  "labels"
+                                ]
+                              },
+                              "match": {
+                                "type": "string",
+                                "enum": [
+                                  "any",
+                                  "all"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "minItems": 1,
+                                "maxItems": 50
+                              }
+                            },
+                            "required": [
+                              "mode",
+                              "match",
+                              "labels"
+                            ]
+                          }
+                        ],
+                        "description": "Exact repository label names controlling which issues can be imported. Use mode \"off\" to never import issues."
+                      }
+                    },
+                    "required": [
+                      "outgoing",
+                      "incoming"
+                    ],
+                    "description": "Which tasks become provider issues and which issues are imported. Set either direction to mode \"off\" to disable it; omitting the field leaves the stored rules unchanged."
                   }
                 }
               }

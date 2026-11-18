@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} Aufgaben werden nicht mehr synchronisiert, weil sie nicht mehr zu den Synchronisierungsregeln passen.",
 			"providerToKaneo": "Von {{provider}} nach Kaneo",
 			"reviewPaused": "Prüfen",
-			"tasksLabelled": "Aufgaben mit Label"
+			"tasksLabelled": "Aufgaben mit Label",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Zeigt zusätzliche Optionen wie Synchronisierungsregeln für Integrationen. Gilt nur für diesen Browser.",
 		"adminWorkspaces": {

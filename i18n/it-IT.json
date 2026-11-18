@@ -1961,7 +1961,9 @@
 			"pausedSummary_other": "{{count}} attività hanno smesso di sincronizzarsi perché non rispettavano più le regole di sincronizzazione.",
 			"providerToKaneo": "Da {{provider}} a Kaneo",
 			"reviewPaused": "Rivedi",
-			"tasksLabelled": "Attività con etichetta"
+			"tasksLabelled": "Attività con etichetta",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Mostra controlli aggiuntivi, come le regole di sincronizzazione delle integrazioni. Solo su questo browser.",
 		"adminWorkspaces": {

@@ -1933,7 +1933,9 @@
 			"pausedSummary_other": "有 {{count}} 个任务不再符合同步规则，已停止同步。",
 			"providerToKaneo": "{{provider}} → Kaneo",
 			"reviewPaused": "查看",
-			"tasksLabelled": "带有标签的任务："
+			"tasksLabelled": "带有标签的任务：",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "显示更多控件，例如集成同步规则。仅对当前浏览器生效。",
 		"adminWorkspaces": {

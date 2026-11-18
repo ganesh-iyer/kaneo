@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} taken worden niet meer gesynchroniseerd, omdat ze niet langer aan de synchronisatieregels voldeden.",
 			"providerToKaneo": "{{provider}} naar Kaneo",
 			"reviewPaused": "Bekijken",
-			"tasksLabelled": "Taken met label"
+			"tasksLabelled": "Taken met label",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Toont extra opties, zoals synchronisatieregels voor integraties. Alleen in deze browser.",
 		"adminWorkspaces": {

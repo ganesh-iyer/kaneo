@@ -23,6 +23,10 @@ export async function taskMatchesRule(
     columns: { id: true },
   });
   if (!task) return false;
+  // Every outgoing write -- including first-time issue creation via
+  // create-task-issue -- reaches this gate through canSyncTask, so "off" here
+  // is what actually stops a task becoming a provider issue.
+  if (rule.mode === "off") return false;
   if (rule.mode === "all") return true;
   const project = await database.query.projectTable.findFirst({
     where: eq(projectTable.id, projectId),

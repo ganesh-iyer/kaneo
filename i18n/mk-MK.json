@@ -1947,7 +1947,9 @@
 			"pausedSummary_other": "{{count}} задачи престанаа да се синхронизираат бидејќи повеќе не одговараат на правилата за синхронизација.",
 			"providerToKaneo": "Од {{provider}} кон Kaneo",
 			"reviewPaused": "Прегледај",
-			"tasksLabelled": "Задачи со ознака"
+			"tasksLabelled": "Задачи со ознака",
+			"noIssues": "No issues",
+			"noTasks": "No tasks"
 		},
 		"advancedSettingsDescription": "Прикажува дополнителни контроли, како правила за синхронизација на интеграциите. Само во овој прелистувач.",
 		"adminWorkspaces": {

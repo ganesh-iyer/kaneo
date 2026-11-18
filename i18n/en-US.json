@@ -631,7 +631,9 @@
 			"pausedSummary_other": "{{count}} tasks stopped syncing because they no longer matched the sync rules.",
 			"providerToKaneo": "{{provider}} to Kaneo",
 			"reviewPaused": "Review",
-			"tasksLabelled": "Tasks labelled"
+			"tasksLabelled": "Tasks labelled",
+			"noTasks": "No tasks",
+			"noIssues": "No issues"
 		},
 		"account": "Account",
 		"administration": "Administration",
