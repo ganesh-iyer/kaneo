@@ -375,8 +375,11 @@ describe("connected GitHub repository", () => {
     ).toBeInTheDocument();
     fireEvent.click(resume);
     await waitFor(() =>
+      // The import names WHICH repository it reads from: issue numbers are per
+      // repository, and a project may be linked to several.
       expect(m.importIssues).toHaveBeenCalledWith({
         projectId: "project",
+        integrationId: "integration-1",
         runId: "saved-run",
       }),
     );

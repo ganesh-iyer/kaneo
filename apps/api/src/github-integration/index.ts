@@ -408,8 +408,8 @@ const githubIntegration = apiRouter<BaseVariables & { workspaceId: string }>()
     return c.json(result, 200);
   })
   .openapi(importIssuesRoute, async (c) => {
-    const { projectId, runId } = c.req.valid("json");
-    const result = await importIssues(projectId, runId);
+    const { projectId, runId, integrationId } = c.req.valid("json");
+    const result = await importIssues(projectId, runId, integrationId);
     return result.pending ? c.json(result, 202) : c.json(result, 200);
   });
 

@@ -38,7 +38,12 @@ export function GithubRepositorySection({
     try {
       await update({
         projectId,
-        json: { commentTaskLinkOnGitHubIssue: checked },
+        // Name the repository this panel is for. A project may hold several,
+        // and the API refuses to guess rather than write to the wrong one.
+        json: {
+          integrationId: integration.id,
+          commentTaskLinkOnGitHubIssue: checked,
+        },
       });
       toast.success(
         checked

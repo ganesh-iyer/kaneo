@@ -30,6 +30,9 @@ export function GithubIssuesSection({
     try {
       const result = await importIssues({
         projectId,
+        // Import from THIS panel's repository, not whichever the project
+        // happens to list first.
+        integrationId: integration.id,
         ...(progress?.pending ? { runId: progress.runId } : {}),
       });
       toast.success(t("settings:githubIntegration.toast.issuesImported"), {

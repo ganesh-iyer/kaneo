@@ -18161,6 +18161,12 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 128
+                  },
+                  "integrationId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "description": "Integration id to act on. Optional when the project has exactly one GitHub integration; required when it has several."
                   }
                 },
                 "required": [
