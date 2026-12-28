@@ -93,6 +93,12 @@ WORKDIR /app/packages/permissions
 RUN pnpm run build
 
 WORKDIR /app/apps/web
+# Bound V8's heap for the Vite build. Unbounded, node grows until the host
+# kills it: on the 2 GiB colima VM this step reached "rendering chunks" and
+# died with exit 137, intermittently — it fit once and then stopped fitting.
+# 2 GiB is a deliberate allocation for this deployment, not a shortage to
+# work around, so the build is made to fit rather than the VM made bigger.
+ENV NODE_OPTIONS=--max-old-space-size=1024
 RUN pnpm run build && find dist -type f -name '*.map' -delete
 
 FROM node:24.22.1-alpine AS runtime
