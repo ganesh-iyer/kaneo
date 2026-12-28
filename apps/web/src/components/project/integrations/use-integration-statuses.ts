@@ -1,5 +1,6 @@
 import {
   formatChannel,
+  formatRepositories,
   formatRepository,
   getIntegrationStatus,
 } from "@/components/project/integrations/get-integration-status";
@@ -8,6 +9,7 @@ import useGetDiscordIntegration from "@/hooks/queries/discord-integration/use-ge
 import useGetGenericWebhookIntegration from "@/hooks/queries/generic-webhook-integration/use-get-generic-webhook-integration";
 import useGetGiteaIntegration from "@/hooks/queries/gitea-integration/use-get-gitea-integration";
 import useGetGithubIntegration from "@/hooks/queries/github-integration/use-get-github-integration";
+import primaryGithubIntegration from "@/components/project/github-integration/primary-github-integration";
 import useGetGitlabIntegration from "@/hooks/queries/gitlab-integration/use-get-gitlab-integration";
 import useGetMattermostIntegration from "@/hooks/queries/mattermost-integration/use-get-mattermost-integration";
 import useGetSlackIntegration from "@/hooks/queries/slack-integration/use-get-slack-integration";
@@ -17,6 +19,8 @@ import useGetTelegramIntegration from "@/hooks/queries/telegram-integration/use-
 // panel reuses what the list already loaded.
 export function useIntegrationStatuses(projectId: string) {
   const github = useGetGithubIntegration(projectId);
+  // A project may hold several GitHub repositories; this line has room for one.
+  const githubPrimary = primaryGithubIntegration(github.data);
   const gitea = useGetGiteaIntegration(projectId);
   const gitlab = useGetGitlabIntegration(projectId);
   const slack = useGetSlackIntegration(projectId);
@@ -29,12 +33,10 @@ export function useIntegrationStatuses(projectId: string) {
     github: getIntegrationStatus({
       queryStatus: github.status,
       hasData: github.data !== undefined,
-      configured: Boolean(github.data),
-      isActive: github.data?.isActive,
-      detail: formatRepository(
-        github.data?.repositoryOwner,
-        github.data?.repositoryName,
-      ),
+      // An EMPTY array is truthy, so this asks for a length, not for the data.
+      configured: Boolean(github.data?.length),
+      isActive: githubPrimary?.isActive,
+      detail: formatRepositories(github.data),
     }),
     gitea: getIntegrationStatus({
       queryStatus: gitea.status,

@@ -37,7 +37,13 @@ vi.mock("@/lib/auth-client", () => ({
 vi.mock(
   "@/hooks/queries/github-integration/use-get-github-integration",
   () => ({
-    default: () => ({ data: m.integration.current, isLoading: false }),
+    // The endpoint returns the project's repositories as a LIST. Each test
+    // still sets one fixture, so it is wrapped here rather than in every case;
+    // null stands for "nothing connected", i.e. an empty list.
+    default: () => ({
+      data: m.integration.current ? [m.integration.current] : [],
+      isLoading: false,
+    }),
   }),
 );
 vi.mock(
@@ -274,6 +280,7 @@ describe("connected GitHub repository", () => {
     m.appInfo.mockResolvedValue(linkedAccount);
     m.remove.mockResolvedValue(undefined);
     m.integration.current = {
+      id: "integration-1",
       repositoryOwner: "owner",
       repositoryName: "repo",
       requiresVerification: true,
@@ -301,12 +308,19 @@ describe("connected GitHub repository", () => {
         name: "settings:codeHosting.disconnect",
       }),
     );
-    await waitFor(() => expect(m.remove).toHaveBeenCalledWith("project"));
+    // Unlinking now names WHICH repository, since a project may hold several.
+    await waitFor(() =>
+      expect(m.remove).toHaveBeenCalledWith({
+        projectId: "project",
+        integrationId: "integration-1",
+      }),
+    );
   });
 
   it("reconnects the saved repository through verification", async () => {
     m.appInfo.mockResolvedValue(linkedAccount);
     m.integration.current = {
+      id: "integration-1",
       repositoryOwner: "owner",
       repositoryName: "repo",
       requiresVerification: true,
@@ -329,6 +343,7 @@ describe("connected GitHub repository", () => {
   it("offers resume after refresh and forwards the persisted run ID", async () => {
     m.appInfo.mockResolvedValue(linkedAccount);
     m.integration.current = {
+      id: "integration-1",
       repositoryOwner: "owner",
       repositoryName: "repo",
       installationId: 1,
@@ -387,6 +402,7 @@ describe("connected GitHub repository", () => {
   it("shows the App status for an active repository", async () => {
     m.appInfo.mockResolvedValue(linkedAccount);
     m.integration.current = {
+      id: "integration-1",
       repositoryOwner: "owner",
       repositoryName: "repo",
       isActive: true,
@@ -414,6 +430,7 @@ it.each(["create", "update"] as const)(
     permissions[permission] = false;
     m.appInfo.mockResolvedValue(linkedAccount);
     m.integration.current = {
+      id: "integration-1",
       repositoryOwner: "owner",
       repositoryName: "repo",
       isActive: true,

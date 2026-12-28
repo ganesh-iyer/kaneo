@@ -12,6 +12,7 @@ import {
   createRoute,
   errorResponse,
   jsonResponse,
+  z,
 } from "../openapi";
 import {
   type GitHubConfig,
@@ -27,6 +28,7 @@ import deleteGithubIntegration from "./controllers/delete-github-integration";
 import getGithubIntegration from "./controllers/get-github-integration";
 import { importIssues } from "./controllers/import-issues";
 import listUserRepositories from "./controllers/list-user-repositories";
+import { resolveProjectIntegration } from "./controllers/resolve-project-integration";
 import verifyGithubInstallation from "./controllers/verify-github-installation";
 import { verifyRepositoryOwner } from "./controllers/verify-repository-owner";
 import {
@@ -40,6 +42,7 @@ import {
 } from "./response";
 import {
   createGitHubBody,
+  deleteGitHubQuery,
   importGitHubBody,
   repositoryPageQuery,
   updateGitHubBody,
@@ -122,7 +125,7 @@ const getIntegrationRoute = createRoute({
   tags: ["GitHub"],
   summary: "Get GitHub integration",
   description:
-    "Get the GitHub integration for a project, or null when none is configured.",
+    "Every GitHub repository linked to a project, oldest link first. An empty array when none is configured.",
   middleware: [
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ project: ["read"] }),
@@ -130,8 +133,8 @@ const getIntegrationRoute = createRoute({
   request: { params: projectIdParam },
   responses: {
     200: jsonResponse(
-      "GitHub integration details, or null",
-      githubIntegrationSchema.nullable(),
+      "The project's GitHub integrations",
+      z.array(githubIntegrationSchema),
     ),
     403: errorResponse(
       "No access to the project, or missing project:read permission",
@@ -147,7 +150,7 @@ const createIntegrationRoute = createRoute({
   tags: ["GitHub"],
   summary: "Create GitHub integration",
   description:
-    "Link a project to a GitHub repository. Disconnect first to switch repositories; existing issue and pull request links cannot be reused for another repository.",
+    "Link a project to a GitHub repository. A project may be linked to several; re-posting a repository it already holds reconnects that link rather than adding a second one.",
   middleware: [requireUserSession, ...manageAccess],
   request: {
     params: projectIdParam,
@@ -158,9 +161,7 @@ const createIntegrationRoute = createRoute({
   },
   responses: {
     200: jsonResponse("The stored integration", createdGithubIntegrationSchema),
-    409: errorResponse(
-      "Integration changed or another repository is already linked",
-    ),
+    409: errorResponse("Integration changed; refresh before reconnecting"),
     400: errorResponse("Invalid body"),
     403: errorResponse(
       "No access to the project, or missing workspace:manage_settings",
@@ -176,7 +177,7 @@ const updateIntegrationRoute = createRoute({
   tags: ["GitHub"],
   summary: "Update GitHub integration",
   description:
-    "Update the GitHub integration. Omitted fields keep their current value.",
+    "Update one of a project's GitHub integrations. Omitted fields keep their current value. Pass integrationId when the project has more than one repository linked.",
   middleware: manageAccess,
   request: {
     params: projectIdParam,
@@ -187,11 +188,11 @@ const updateIntegrationRoute = createRoute({
   },
   responses: {
     200: jsonResponse(
-      "The updated integration",
-      githubIntegrationSchema.nullable(),
+      "The project's GitHub integrations after the update",
+      z.array(githubIntegrationSchema),
     ),
     409: errorResponse(
-      "Integration changed or another repository is already linked",
+      "Integration changed, or the project has several and integrationId was omitted",
     ),
     400: errorResponse("The resulting config failed validation"),
     403: errorResponse(
@@ -207,11 +208,15 @@ const deleteIntegrationRoute = createRoute({
   path: "/project/{projectId}",
   tags: ["GitHub"],
   summary: "Delete GitHub integration",
-  description: "Unlink a project from its GitHub repository.",
+  description:
+    "Unlink one repository from a project. Pass integrationId when the project has more than one linked.",
   middleware: manageAccess,
-  request: { params: projectIdParam },
+  request: { params: projectIdParam, query: deleteGitHubQuery },
   responses: {
     200: jsonResponse("The integration was removed", deleteResultSchema),
+    409: errorResponse(
+      "The project has several GitHub integrations and integrationId was omitted",
+    ),
     403: errorResponse(
       "No access to the project, or missing workspace:manage_settings",
     ),
@@ -302,8 +307,8 @@ const githubIntegration = apiRouter<BaseVariables & { workspaceId: string }>()
   })
   .openapi(getIntegrationRoute, async (c) => {
     const { projectId } = c.req.valid("param");
-    const integration = await getGithubIntegration(projectId);
-    return c.json(integration, 200);
+    const integrations = await getGithubIntegration(projectId);
+    return c.json(integrations, 200);
   })
   .openapi(createIntegrationRoute, async (c) => {
     const { projectId } = c.req.valid("param");
@@ -327,16 +332,10 @@ const githubIntegration = apiRouter<BaseVariables & { workspaceId: string }>()
     const { projectId } = c.req.valid("param");
     const body = c.req.valid("json");
 
-    const row = await db.query.integrationTable.findFirst({
-      where: and(
-        eq(integrationTable.projectId, projectId),
-        eq(integrationTable.type, "github"),
-      ),
-    });
-
-    if (!row) {
-      throw new HTTPException(404, { message: "Integration not found" });
-    }
+    // Which repository this PATCH is about. Resolved explicitly rather than
+    // taken as "the project's integration", which stopped being a single thing
+    // once a project could hold several.
+    const row = await resolveProjectIntegration(projectId, body.integrationId);
 
     let config: GitHubConfig;
     try {
@@ -404,7 +403,8 @@ const githubIntegration = apiRouter<BaseVariables & { workspaceId: string }>()
   })
   .openapi(deleteIntegrationRoute, async (c) => {
     const { projectId } = c.req.valid("param");
-    const result = await deleteGithubIntegration(projectId);
+    const { integrationId } = c.req.valid("query");
+    const result = await deleteGithubIntegration(projectId, integrationId);
     return c.json(result, 200);
   })
   .openapi(importIssuesRoute, async (c) => {

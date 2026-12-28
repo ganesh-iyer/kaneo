@@ -19,6 +19,10 @@ export const githubIntegrationSchema = z
     projectId: z.string(),
     repositoryOwner: z.string(),
     repositoryName: z.string(),
+    repositoryId: z.number().optional().openapi({
+      description:
+        "GitHub's numeric id for the repository. Stable across renames, so it is what identifies which of a project's repositories this integration is.",
+    }),
     installationId: z.number().nullable().openapi({
       description:
         "The GitHub App installation that grants access to the repository.",

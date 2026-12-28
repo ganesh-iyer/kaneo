@@ -2,11 +2,17 @@ import { client } from "@kaneo/libs";
 
 import { HttpError } from "@/lib/http-error";
 
-async function deleteGithubIntegration(projectId: string) {
+// `integrationId` says WHICH repository to unlink. A project may hold
+// several; the API only infers it when there is exactly one.
+async function deleteGithubIntegration(
+  projectId: string,
+  integrationId?: string,
+) {
   const response = await client["github-integration"].project[
     ":projectId"
   ].$delete({
     param: { projectId },
+    query: integrationId ? { integrationId } : {},
   });
 
   if (!response.ok) {

@@ -14,7 +14,22 @@ export const verifyGitHubBody = z.object({
 
 export const createGitHubBody = z.object(repositoryRef);
 
+// Which of the project's repositories a request acts on. Optional, so the
+// single-repository case — and every command written against the old
+// one-integration-per-project API — keeps working unchanged; required only
+// once a project has more than one, where guessing would silently write to the
+// wrong repository.
+const integrationSelector = z.string().min(1).max(128).optional().openapi({
+  description:
+    "Integration id to act on. Optional when the project has exactly one GitHub integration; required when it has several.",
+});
+
+export const deleteGitHubQuery = z.object({
+  integrationId: integrationSelector,
+});
+
 export const updateGitHubBody = z.object({
+  integrationId: integrationSelector,
   isActive: z.boolean().optional(),
   commentTaskLinkOnGitHubIssue: z.boolean().optional(),
   // branchPattern and syncRules were readable but not writable: they appeared

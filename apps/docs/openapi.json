@@ -3071,10 +3071,7 @@
         ]
       },
       "GitHubIntegration": {
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": "object",
         "properties": {
           "id": {
             "type": "string"
@@ -3087,6 +3084,10 @@
           },
           "repositoryName": {
             "type": "string"
+          },
+          "repositoryId": {
+            "type": "number",
+            "description": "GitHub's numeric id for the repository. Stable across renames, so it is what identifies which of a project's repositories this integration is."
           },
           "installationId": {
             "type": [
@@ -3178,6 +3179,10 @@
           },
           "repositoryName": {
             "type": "string"
+          },
+          "repositoryId": {
+            "type": "number",
+            "description": "GitHub's numeric id for the repository. Stable across renames, so it is what identifies which of a project's repositories this integration is."
           },
           "installationId": {
             "type": [
@@ -17610,7 +17615,7 @@
           "GitHub"
         ],
         "summary": "Get GitHub integration",
-        "description": "Get the GitHub integration for a project, or null when none is configured.",
+        "description": "Every GitHub repository linked to a project, oldest link first. An empty array when none is configured.",
         "parameters": [
           {
             "schema": {
@@ -17623,11 +17628,14 @@
         ],
         "responses": {
           "200": {
-            "description": "GitHub integration details, or null",
+            "description": "The project's GitHub integrations",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GitHubIntegration"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GitHubIntegration"
+                  }
                 }
               }
             }
@@ -17673,7 +17681,7 @@
           "GitHub"
         ],
         "summary": "Create GitHub integration",
-        "description": "Link a project to a GitHub repository. Disconnect first to switch repositories; existing issue and pull request links cannot be reused for another repository.",
+        "description": "Link a project to a GitHub repository. A project may be linked to several; re-posting a repository it already holds reconnects that link rather than adding a second one.",
         "parameters": [
           {
             "schema": {
@@ -17762,7 +17770,7 @@
             }
           },
           "409": {
-            "description": "Integration changed or another repository is already linked",
+            "description": "Integration changed; refresh before reconnecting",
             "content": {
               "application/json": {
                 "schema": {
@@ -17782,7 +17790,7 @@
           "GitHub"
         ],
         "summary": "Update GitHub integration",
-        "description": "Update the GitHub integration. Omitted fields keep their current value.",
+        "description": "Update one of a project's GitHub integrations. Omitted fields keep their current value. Pass integrationId when the project has more than one repository linked.",
         "parameters": [
           {
             "schema": {
@@ -17800,6 +17808,12 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "integrationId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "description": "Integration id to act on. Optional when the project has exactly one GitHub integration; required when it has several."
+                  },
                   "isActive": {
                     "type": "boolean"
                   },
@@ -17970,11 +17984,14 @@
         },
         "responses": {
           "200": {
-            "description": "The updated integration",
+            "description": "The project's GitHub integrations after the update",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GitHubIntegration"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GitHubIntegration"
+                  }
                 }
               }
             }
@@ -18020,7 +18037,7 @@
             }
           },
           "409": {
-            "description": "Integration changed or another repository is already linked",
+            "description": "Integration changed, or the project has several and integrationId was omitted",
             "content": {
               "application/json": {
                 "schema": {
@@ -18040,7 +18057,7 @@
           "GitHub"
         ],
         "summary": "Delete GitHub integration",
-        "description": "Unlink a project from its GitHub repository.",
+        "description": "Unlink one repository from a project. Pass integrationId when the project has more than one linked.",
         "parameters": [
           {
             "schema": {
@@ -18049,6 +18066,18 @@
             "required": true,
             "name": "projectId",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Integration id to act on. Optional when the project has exactly one GitHub integration; required when it has several."
+            },
+            "required": false,
+            "description": "Integration id to act on. Optional when the project has exactly one GitHub integration; required when it has several.",
+            "name": "integrationId",
+            "in": "query"
           }
         ],
         "responses": {
@@ -18084,6 +18113,16 @@
           },
           "404": {
             "description": "Project or GitHub integration not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The project has several GitHub integrations and integrationId was omitted",
             "content": {
               "application/json": {
                 "schema": {

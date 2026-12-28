@@ -9,6 +9,7 @@ import {
 import { useTranslation } from "react-i18next";
 import useGetGiteaIntegration from "@/hooks/queries/gitea-integration/use-get-gitea-integration";
 import useGetGithubIntegration from "@/hooks/queries/github-integration/use-get-github-integration";
+import primaryGithubIntegration from "@/components/project/github-integration/primary-github-integration";
 import useGetGitlabIntegration from "@/hooks/queries/gitlab-integration/use-get-gitlab-integration";
 import useGetProject from "@/hooks/queries/project/use-get-project";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
@@ -35,7 +36,8 @@ export function useTaskCopyActions({
   const { data: project } = useGetProject({ id: projectId, workspaceId });
   const { data: workspace } = useActiveWorkspace();
   const { data: workspaceProjects = [] } = useGetProjects({ workspaceId });
-  const { data: github } = useGetGithubIntegration(projectId);
+  const { data: githubIntegrations } = useGetGithubIntegration(projectId);
+  const github = primaryGithubIntegration(githubIntegrations);
   const { data: gitea } = useGetGiteaIntegration(projectId);
   const { data: gitlab } = useGetGitlabIntegration(projectId);
 

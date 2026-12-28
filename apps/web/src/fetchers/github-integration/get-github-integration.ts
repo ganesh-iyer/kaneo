@@ -17,8 +17,11 @@ async function getGithubIntegration(projectId: string) {
   return data;
 }
 
+// The endpoint returns every repository linked to the project, so the type
+// named after ONE integration is one element of that list — which is what the
+// panels and summaries all deal in.
 export type GithubIntegration = NonNullable<
   Awaited<ReturnType<typeof getGithubIntegration>>
->;
+>[number];
 
 export default getGithubIntegration;

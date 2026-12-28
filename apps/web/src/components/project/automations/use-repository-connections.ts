@@ -9,6 +9,7 @@ import {
 } from "@/components/project/automations/repository-providers";
 import useGetGiteaIntegration from "@/hooks/queries/gitea-integration/use-get-gitea-integration";
 import useGetGithubIntegration from "@/hooks/queries/github-integration/use-get-github-integration";
+import primaryGithubIntegration from "@/components/project/github-integration/primary-github-integration";
 import useGetGitlabIntegration from "@/hooks/queries/gitlab-integration/use-get-gitlab-integration";
 
 export type RepositoryConnection = RepositoryProvider & {
@@ -19,6 +20,7 @@ export function useRepositoryConnections(
   projectId: string,
 ): RepositoryConnection[] {
   const github = useGetGithubIntegration(projectId);
+  const githubPrimary = primaryGithubIntegration(github.data);
   const gitea = useGetGiteaIntegration(projectId);
   const gitlab = useGetGitlabIntegration(projectId);
 
@@ -26,11 +28,12 @@ export function useRepositoryConnections(
     github: getIntegrationStatus({
       queryStatus: github.status,
       hasData: github.data !== undefined,
-      configured: Boolean(github.data),
-      isActive: github.data?.isActive,
+      // An EMPTY array is truthy, so this asks for a length, not for the data.
+      configured: Boolean(github.data?.length),
+      isActive: githubPrimary?.isActive,
       detail: formatRepository(
-        github.data?.repositoryOwner,
-        github.data?.repositoryName,
+        githubPrimary?.repositoryOwner,
+        githubPrimary?.repositoryName,
       ),
     }),
     gitea: getIntegrationStatus({

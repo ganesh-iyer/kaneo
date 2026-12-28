@@ -1058,7 +1058,12 @@ export const integrationTable = pgTable(
   (table) => [
     index("integration_projectId_idx").on(table.projectId),
     index("integration_type_idx").on(table.type),
-    unique("integration_project_type_unique").on(table.projectId, table.type),
+    // NO unique on (project_id, type): one project may be linked to several
+    // repositories. The repository identity lives inside the JSON `config`
+    // column, so a column-level unique cannot express "this repo once per
+    // project" — createGithubIntegration enforces that instead, by comparing
+    // repositoryId before deciding to update an existing row or insert a new
+    // one. Dropped in migration 0067.
   ],
 );
 

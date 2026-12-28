@@ -470,6 +470,13 @@
       "when": 1793038077476,
       "tag": "0066_task_recurrence",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798462800000,
+      "tag": "0067_many_repos_per_project",
+      "breakpoints": true
     }
   ]
 }

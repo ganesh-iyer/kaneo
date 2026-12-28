@@ -18,12 +18,21 @@ type GithubConnectedPanelProps = {
   projectId: string;
   integration: GithubIntegration;
   appInfo: GitHubAppInfo | undefined;
+  /**
+   * Whether to render the sync-rules section in this panel.
+   *
+   * Sync rules are stored per PROJECT, not per repository, so with several
+   * repositories connected the section is rendered once — under the first —
+   * rather than repeated as if each repository had its own.
+   */
+  showSyncRules?: boolean;
 };
 
 export function GithubConnectedPanel({
   projectId,
   integration,
   appInfo,
+  showSyncRules = true,
 }: GithubConnectedPanelProps) {
   const { t } = useTranslation();
   const repository = {
@@ -40,7 +49,7 @@ export function GithubConnectedPanel({
 
   const disconnect = async () => {
     try {
-      await remove(projectId);
+      await remove({ projectId, integrationId: integration.id });
       toast.success(t("settings:githubIntegration.toast.removed"), {
         icon: UnplugIcon,
       });
@@ -66,11 +75,13 @@ export function GithubConnectedPanel({
         onReconnect={() => void connect(repository)}
       />
       <GithubIssuesSection projectId={projectId} integration={integration} />
-      <SyncRulesSection
-        key={`${projectId}:github`}
-        projectId={projectId}
-        provider="github"
-      />
+      {showSyncRules ? (
+        <SyncRulesSection
+          key={`${projectId}:github`}
+          projectId={projectId}
+          provider="github"
+        />
+      ) : null}
       <IntegrationPanelFooter
         start={<GithubWorkflowHint projectId={projectId} />}
       >

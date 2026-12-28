@@ -91,11 +91,13 @@ describe("useIntegrationStatuses", () => {
     });
     expect(result.current.statuses.github.state).toBe("loading");
     await act(async () => {
-      resolve({
-        repositoryOwner: "acme",
-        repositoryName: "web",
-        isActive: true,
-      });
+      resolve([
+        {
+          repositoryOwner: "acme",
+          repositoryName: "web",
+          isActive: true,
+        },
+      ]);
     });
     await waitFor(() =>
       expect(result.current.statuses.github).toEqual({
@@ -125,11 +127,13 @@ describe("useIntegrationStatuses", () => {
   it("starts with an unknown status when switching projects", async () => {
     fetchers.github.mockImplementation((projectId: string) =>
       projectId === "p1"
-        ? Promise.resolve({
-            repositoryOwner: "acme",
-            repositoryName: "web",
-            isActive: true,
-          })
+        ? Promise.resolve([
+            {
+              repositoryOwner: "acme",
+              repositoryName: "web",
+              isActive: true,
+            },
+          ])
         : new Promise(() => {}),
     );
     const { result, rerender } = renderHook(
@@ -174,14 +178,18 @@ describe("useIntegrationStatuses", () => {
 
   it.each([
     {
-      data: { repositoryOwner: "acme", repositoryName: "web", isActive: true },
+      data: [
+        { repositoryOwner: "acme", repositoryName: "web", isActive: true },
+      ],
       expected: { state: "connected", detail: "acme/web" },
     },
     {
-      data: { repositoryOwner: "acme", repositoryName: "web", isActive: null },
+      data: [
+        { repositoryOwner: "acme", repositoryName: "web", isActive: null },
+      ],
       expected: { state: "paused", detail: "acme/web" },
     },
-    { data: null, expected: { state: "disconnected" } },
+    { data: [], expected: { state: "disconnected" } },
   ])(
     "keeps the last loaded status after a failed background refresh: $expected.state",
     async ({ data, expected }) => {
